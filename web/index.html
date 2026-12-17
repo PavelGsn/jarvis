@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#05090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>J.A.R.V.I.S.</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- Text is translated by app.js (data-i18n*): English by default, French when the browser is in French. -->
+
+<!-- Sign in -->
+<section id="login" class="screen hidden">
+  <div class="login-box">
+    <div class="reactor big"><i></i><i></i><i></i></div>
+    <h1>J.A.R.V.I.S.</h1>
+    <p class="muted" data-i18n="secureAccess">Secure access</p>
+    <form id="login-form">
+      <input id="login-pw" type="password" data-i18n-ph="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit" data-i18n="signIn">Sign in</button>
+      <p id="login-err" class="err"></p>
+    </form>
+  </div>
+</section>
+
+<!-- App -->
+<section id="app" class="screen hidden">
+  <header class="top">
+    <div class="brand">
+      <div id="reactor" class="reactor"><i></i><i></i><i></i></div>
+      <div>
+        <div class="title">J.A.R.V.I.S.</div>
+        <div id="sub" class="sub"><span id="dot" class="dot"></span><span id="sub-text" data-i18n="connecting">connecting…</span></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-live" data-i18n-title="liveScreen" title="Live screen" aria-label="Live screen">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-new" data-i18n-title="newChat" title="New conversation" aria-label="New conversation">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-settings" data-i18n-title="settings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="desk-banner hidden" role="status" aria-live="polite"></div>
+
+  <main id="chat" class="chat">
+    <div id="empty" class="empty">
+      <div class="reactor huge"><i></i><i></i><i></i></div>
+      <h2 data-i18n="atYourService">At your service.</h2>
+      <p class="muted" data-i18n="tellMe">Tell me what to do on the PC.</p>
+      <div class="suggest">
+        <button data-i18n="sugShot" data-say-key="sayShot">📸 Screenshot</button>
+        <button data-i18n="sugSpotify" data-say-key="saySpotify">🎵 Open Spotify</button>
+        <button data-i18n="sugYoutube" data-say-key="sayYoutube">▶️ Chrome → YouTube</button>
+        <button data-i18n="sugWindows" data-say-key="sayWindows">🪟 Open apps</button>
+        <button data-i18n="sugStatus" data-say-key="sayStatus">💻 PC status</button>
+        <button data-i18n="sugVolume" data-say-key="sayVolume">🔉 Volume 30%</button>
+      </div>
+    </div>
+    <div id="msgs"></div>
+  </main>
+
+  <div class="quick" id="quick">
+    <button data-q="screenshot" data-i18n="qShot">📸 Screenshot</button>
+    <button data-q="live" data-i18n="qLive">🖥️ Live</button>
+    <button data-q="play_pause">⏯</button>
+    <button data-q="previous">⏮</button>
+    <button data-q="next">⏭</button>
+    <button data-q="vol_down">🔉</button>
+    <button data-q="vol_up">🔊</button>
+    <button data-q="mute">🔇</button>
+    <button data-q="desktop" data-i18n="qDesktop">🗔 Desktop</button>
+    <button data-q="status" data-i18n="qStats">📊 Stats</button>
+    <button data-q="lock" class="warn" data-i18n="qLock">🔒 Lock</button>
+  </div>
+
+  <div id="attach-row" class="attach-row hidden"></div>
+
+  <form id="composer" class="composer">
+    <button type="button" class="icon-btn" id="btn-attach" data-i18n-title="attach" aria-label="Attach a file">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg>
+    </button>
+    <input type="file" id="file-input" multiple hidden>
+    <textarea id="input" rows="1" data-i18n-ph="inputPh" placeholder="Tell me what to do…" enterkeyhint="send"></textarea>
+    <button type="button" class="icon-btn" id="btn-mic" data-i18n-title="dictate" aria-label="Dictate">
+      <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+    </button>
+    <button type="submit" class="send" id="btn-send" data-i18n-title="send" aria-label="Send">
+      <svg class="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </button>
+  </form>
+</section>
+
+<!-- Live screen -->
+<section id="live" class="overlay hidden">
+  <div class="live-top">
+    <button class="icon-btn" id="live-close" data-i18n-title="close" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="seg" id="live-mode">
+      <button data-mode="view" class="on" data-i18n="mView">👁 View</button>
+      <button data-mode="click" data-i18n="mClick">👆 Click</button>
+      <button data-mode="right_click" data-i18n="mRight">Right</button>
+      <button data-mode="double_click">2×</button>
+    </div>
+    <select id="live-fps" data-i18n-title="refresh" aria-label="Refresh rate">
+      <option value="400" data-i18n="fast">Fast</option>
+      <option value="1000" selected>1 s</option>
+      <option value="3000">3 s</option>
+    </select>
+  </div>
+  <div class="desk-banner hidden" role="status" aria-live="polite"></div>
+  <div class="live-stage" id="live-stage">
+    <img id="live-img" alt="PC screen">
+    <div id="live-tap" class="tap hidden"></div>
+  </div>
+  <div class="live-keys">
+    <div class="keys">
+      <button data-k="esc">Esc</button><button data-k="tab">Tab</button><button data-k="enter">⏎</button>
+      <button data-k="backspace">⌫</button><button data-k="win">⊞</button><button data-k="alt+tab">Alt+Tab</button>
+      <button data-k="alt+f4">Alt+F4</button><button data-k="up">↑</button><button data-k="down">↓</button>
+      <button data-k="left">←</button><button data-k="right">→</button><button data-k="space" data-i18n="space">Space</button>
+      <button data-scroll="scroll_up" data-i18n="wheelUp">Wheel ↑</button><button data-scroll="scroll_down" data-i18n="wheelDown">Wheel ↓</button>
+    </div>
+    <form id="live-type" class="live-type">
+      <input id="live-text" data-i18n-ph="typeOnPc" placeholder="Type on the PC…" autocomplete="off" enterkeyhint="send">
+      <button class="btn primary" type="submit" data-i18n="type">Type</button>
+    </form>
+  </div>
+</section>
+
+<!-- Settings -->
+<section id="settings" class="overlay sheet hidden">
+  <div class="sheet-box">
+    <h3 data-i18n="settings">Settings</h3>
+    <label><span data-i18n="engine">Engine</span>
+      <select id="set-backend">
+        <option value="claude_code" data-i18n="engineCC">Claude Code (your Claude subscription)</option>
+        <option value="api" data-i18n="engineApi">Anthropic API (API key, pay per use)</option>
+      </select>
+    </label>
+    <label id="key-row"><span data-i18n="apiKey">Anthropic API key</span> <small id="key-hint" class="muted"></small>
+      <input id="set-key" type="password" placeholder="sk-ant-…" autocomplete="off">
+    </label>
+    <label><span data-i18n="model">Model</span>
+      <select id="set-model">
+        <option value="" data-i18n="modelDefault">Default</option>
+        <option value="claude-opus-5-5">Claude Opus 5.5</option>
+        <option value="claude-sonnet-5-5" data-i18n="modelSonnet">Claude Sonnet 5.5 (faster)</option>
+        <option value="claude-haiku-5-5" data-i18n="modelHaiku">Claude Haiku 5.5 (fastest)</option>
+        <option value="claude-fable-5-2" data-i18n="modelFable">Claude Fable 5.2 (most capable)</option>
+      </select>
+    </label>
+    <label><span data-i18n="effort">Thinking</span>
+      <select id="set-effort">
+        <option value="low" data-i18n="effLow">Quick (low)</option>
+        <option value="medium" data-i18n="effMedium">Normal (medium)</option>
+        <option value="high" data-i18n="effHigh">Thorough (high)</option>
+        <option value="xhigh" data-i18n="effXhigh">Very thorough (xhigh)</option>
+      </select>
+    </label>
+    <label><span data-i18n="newPw">New password</span> <small class="muted" data-i18n="optional">(optional)</small>
+      <input id="set-pw" type="password" data-i18n-ph="keepPw" placeholder="leave empty to keep the current one" autocomplete="new-password">
+    </label>
+    <p id="usage" class="muted small"></p>
+    <div class="row">
+      <button class="btn" id="set-cancel" type="button" data-i18n="close">Close</button>
+      <button class="btn primary" id="set-save" type="button" data-i18n="save">Save</button>
+    </div>
+    <button class="btn ghost" id="logout" type="button" data-i18n="signOut">Sign out</button>
+  </div>
+</section>
+
+<!-- Image viewer -->
+<section id="viewer" class="overlay hidden"><img id="viewer-img" alt=""></section>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+
+# Everything personal lives here: password, session secret, history, screenshots, uploads, logs
+data/
+
+# Editor / tool folders
+.claude/
+.vscode/
+.idea/
+*.log
